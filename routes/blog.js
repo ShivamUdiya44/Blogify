@@ -3,15 +3,16 @@ const {handleAddNewBlog, handleReadBlog} = require('../controllers/blog');
 const multer = require('multer');
 const path = require('path');
 
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, path.resolve(`./public/uploads`))
-  },
-  filename: function (req, file, cb) {
-    const fileName = `${Date.now()}-${file.originalname}`
-    cb(null,fileName);
-  }
-})
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
+const cloudinary = require('../config/cloudinary');
+
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: 'youtube-blog',
+        allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+    }
+});
 
 const upload = multer({ storage: storage })
 
